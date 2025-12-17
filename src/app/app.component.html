@@ -1,0 +1,9 @@
+<div class="app">
+  <div class="banner-form-wrapper">
+    <app-banner [balance]="balance()"/>
+    <app-form-new-transaction 
+      (createdTransaction)="processTransaction($event)"
+    />
+  </div>
+  <app-bank-statement [transactions]="transactions()" class="bank-statement"/>
+</div>

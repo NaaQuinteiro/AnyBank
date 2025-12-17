@@ -1,0 +1,40 @@
+<main class="form-wrapper">
+    <form (ngSubmit)="submited()" class="form" ngNativeValidate>
+        <h2 class="title">
+            Nova Transação
+        </h2>
+
+        <div class="fields">
+            <label class="group-field">
+                Transação
+                <div class="select-wrapper">
+                    <select [(ngModel)]="transactionType" name="transaction-type" class="field select-type-transaction" required>
+                        <option value="" selected disabled>Selecione o tipo de transação</option>
+
+                        @for (type of transactioTypeEnum | keyvalue; track type.key){
+                            <option [value]="type.value">{{ type.value }}</option>
+                        }
+                    </select>
+                </div>
+            </label>
+            <label class="group-field">
+                Valor
+                <div class="input-wrapper">
+                    <input type="number" 
+                        [(ngModel)]="transactioValue"
+                        min="0.01" 
+                        step="0.01" 
+                        placeholder="00,00"
+                        name="value" 
+                        class="field input-transaction-value"
+                        required
+                    >
+                </div>
+            </label>
+
+            <button class="confirm-transaction-btn">
+                Confirmar Transação
+            </button>
+        </div>
+    </form>
+</main>

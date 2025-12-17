@@ -1,0 +1,17 @@
+<aside class="bank-statement">
+    <h2 class="title">Extrato</h2>
+
+    <ul class="transactions">
+
+        @for (transaction of transactions(); track transaction.id) {
+            <li>
+                <app-transaction [transaction]="transaction" />
+            </li>
+        }@empty {
+            <li aria-hidden="true">
+                Ainda não há transações.
+            </li>
+        }
+
+    </ul>
+</aside>
